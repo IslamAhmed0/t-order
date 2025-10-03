@@ -150,24 +150,4 @@ This setup creates an isolated network where the `backend` container can reach t
 -   `DELETE /:id`: Delete an order.
     -   **Requires**: Authentication
 
-## Security
 
--   **Authentication**: Endpoints are protected using JWT. The access token must be included in the `Authorization` header as a `Bearer` token.
--   **Authorization**: Certain routes (e.g., updating order status) are restricted to admin users via the `authorizeAdmin` middleware.
--   **Password Hashing**: User passwords are securely hashed using `bcrypt` before being stored.
--   **Input Validation**: All incoming request bodies are validated using `express-validator` to prevent invalid or malicious data.
-
-## Error Handling
-
-The API provides clear, standardized error responses.
--   **Validation Errors**: Return a `400 Bad Request` status with a detailed list of errors.
--   **Authentication/Authorization Errors**: Return a `401 Unauthorized` or `403 Forbidden` status.
--   **Server Errors**: Return a `500 Internal Server Error` for unexpected issues.
-
-## Technology Stack
-
--   **Backend**: Node.js, Express.js
--   **Database**: MongoDB with Mongoose
--   **Language**: TypeScript
--   **Authentication**: JSON Web Tokens (JWT), bcrypt
--   **Validation**: express-validator
